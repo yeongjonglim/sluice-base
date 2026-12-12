@@ -20,6 +20,7 @@
     <PackageReference Include="Aspire.Hosting.Yarp" />
     <PackageReference Include="CommunityToolkit.Aspire.Hosting.Keycloak.Extensions" />
     <PackageReference Include="CommunityToolkit.Aspire.Hosting.McpInspector" />
+    <PackageReference Include="ModelContextProtocol" VersionOverride="2.4.1" />
   </ItemGroup>
 
   <ItemGroup>

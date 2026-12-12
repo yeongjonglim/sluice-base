@@ -42,8 +42,8 @@
     <PackageVersion Include="CommunityToolkit.Aspire.Hosting.McpInspector" Version="13.6.1" />
     <PackageVersion Include="EFCore.NamingConventions" Version="10.0.1" />
     <!-- ModelContextProtocol.AspNetCore requires an exact ModelContextProtocol version; keep both in lockstep. -->
-    <PackageVersion Include="ModelContextProtocol" Version="2.4.0" />
-    <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.4.0" />
+    <PackageVersion Include="ModelContextProtocol" Version="2.4.1" />
+    <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.4.1" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
     <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.20.1" />
     <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.20.1" />
