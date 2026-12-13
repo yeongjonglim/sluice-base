@@ -1,9 +1,9 @@
 import { Alert, Badge, Box, Button, Code, Group, Loader, Text } from "@mantine/core";
 import { IconEye } from "@tabler/icons-react";
-import type { UpdatePreviewResponse } from "@/api/hooks";
 import { ApiError } from "@/api/client";
 import { isBlocked } from "@/api/useQueryRuns";
 import { PreviewResults } from "@/components/update/PreviewResults";
+import type { UpdatePreviewResponse } from "@/api/hooks";
 
 export interface RecordedPreview {
   success: boolean | null;

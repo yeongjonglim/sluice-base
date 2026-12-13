@@ -1,7 +1,7 @@
 import { ActionIcon, Badge, Box, Group, Text } from "@mantine/core";
 import { IconChevronRight } from "@tabler/icons-react";
-import type { PlanNode } from "@/utils/queryPlan";
 import { hasActuals, isMisestimated } from "@/utils/queryPlan";
+import type { PlanNode } from "@/utils/queryPlan";
 
 function fmt(n: number): string {
   return new Intl.NumberFormat().format(Math.round(n));

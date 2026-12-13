@@ -1,6 +1,6 @@
-import type { SqlStatement } from "@/utils/splitSqlStatements";
 import { splitSqlStatements } from "@/utils/splitSqlStatements";
 import { selectStatements } from "@/utils/selectStatements";
+import type { SqlStatement } from "@/utils/splitSqlStatements";
 
 // The minimal shape of a CodeMirror EditorView this module needs — narrower
 // than the real `EditorView` type so it stays trivially unit-testable with a

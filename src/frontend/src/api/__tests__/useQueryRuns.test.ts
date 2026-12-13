@@ -1,8 +1,8 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { isBlocked, useQueryRuns } from "@/api/useQueryRuns";
 import type * as ApiClientModule from "@/api/client";
 import type { SqlStatement } from "@/utils/splitSqlStatements";
-import { isBlocked, useQueryRuns } from "@/api/useQueryRuns";
 
 vi.mock("@/api/client", async () => {
   const actual = await vi.importActual<typeof ApiClientModule>("@/api/client");

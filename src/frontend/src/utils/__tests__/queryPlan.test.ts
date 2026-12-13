@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import type { PlanNode } from "@/utils/queryPlan";
 import {
   computeSelfTimeMs,
   flattenNodes,
@@ -10,6 +9,7 @@ import {
   nodeWeight,
   parsePlan,
 } from "@/utils/queryPlan";
+import type { PlanNode } from "@/utils/queryPlan";
 
 const ESTIMATE = JSON.stringify([
   {

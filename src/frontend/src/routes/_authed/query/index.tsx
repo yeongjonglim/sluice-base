@@ -26,8 +26,6 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { keymap } from "@codemirror/view";
 import { Prec } from "@codemirror/state";
-import type { EditorView } from "@codemirror/view";
-import type { ReactCodeMirrorRef } from "@uiw/react-codemirror";
 import { SqlEditor } from "@/components/SqlEditor";
 import { useCompactLayout } from "@/utils/useCompactLayout";
 import { useSessionState } from "@/utils/useSessionState";
@@ -42,6 +40,8 @@ import { buildExplainDispatch, resolveTargetStatements } from "@/utils/resolveTa
 import { highlightStatementInEditor } from "@/utils/editorHighlight";
 import { ResultTabs } from "@/components/query/ResultTabs";
 import { PlanTabs } from "@/components/query/PlanTabs";
+import type { ReactCodeMirrorRef } from "@uiw/react-codemirror";
+import type { EditorView } from "@codemirror/view";
 
 const noIndentKeymap = Prec.highest(
   keymap.of([

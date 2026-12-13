@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { QueryEditorViewLike } from "@/utils/resolveTargetStatements";
 import { buildExplainDispatch, resolveTargetStatements } from "@/utils/resolveTargetStatements";
+import type { QueryEditorViewLike } from "@/utils/resolveTargetStatements";
 
 // "SELECT 1;\nSELECT 2;\nSELECT 3"
 //  s0 pos 0..8   s1 pos 10..18   s2 pos 20..28

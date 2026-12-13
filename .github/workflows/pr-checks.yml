@@ -21,7 +21,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
 
       - name: Trust ASP.NET Core HTTPS development certificate
         run: |
@@ -87,7 +87,7 @@ jobs:
 
       - name: Install EF Core CLI
         run: |
-          dotnet tool install --global dotnet-ef --version "10.0.*"
+          dotnet tool install --global dotnet-ef --version "11.0.*"
           echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
 
       - name: Check for pending migrations
@@ -126,7 +126,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
 
       - name: Report coverage
         if: always() && github.event_name == 'pull_request'

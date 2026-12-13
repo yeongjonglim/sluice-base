@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 using Aspire.Hosting.Testing;
 using IntegrationTests.Supports;
 using SluiceBase.Core.Permissions;

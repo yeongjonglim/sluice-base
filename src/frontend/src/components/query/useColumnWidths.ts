@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { PointerEvent as ReactPointerEvent } from "react";
 import { MANUAL_MAX_COL_PX, MIN_COL_PX, autoFitWidth, columnWidths } from "@/components/query/columnWidths";
+import type { PointerEvent as ReactPointerEvent } from "react";
 
 function clamp(value: number, lo: number, hi: number): number {
   return Math.min(hi, Math.max(lo, value));

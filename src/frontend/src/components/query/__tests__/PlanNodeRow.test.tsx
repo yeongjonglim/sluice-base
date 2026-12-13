@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MantineProvider } from "@mantine/core";
-import type { PlanNode } from "@/utils/queryPlan";
 import { PlanNodeRow } from "@/components/query/PlanNodeRow";
+import type { PlanNode } from "@/utils/queryPlan";
 
 const base = (over: Partial<PlanNode> = {}): PlanNode => ({
   id: "0", nodeType: "Seq Scan", object: "orders", totalCost: 890, planRows: 10000,

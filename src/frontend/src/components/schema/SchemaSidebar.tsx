@@ -30,11 +30,11 @@ import {
   IconTable,
 } from "@tabler/icons-react";
 import { cloneElement, useRef, useState } from "react";
+import { useSessionState } from "@/utils/useSessionState";
+import { SchemaObjectDrawer } from "@/components/schema/SchemaObjectDrawer";
 import type { CSSProperties, MouseEvent, ReactElement, ReactNode, Ref } from "react";
 import type { useSchema } from "@/api/hooks";
 import type { SchemaObjectSelection } from "@/components/schema/SchemaObjectDrawer";
-import { useSessionState } from "@/utils/useSessionState";
-import { SchemaObjectDrawer } from "@/components/schema/SchemaObjectDrawer";
 
 export type TableClickHandler = (
   schemaName: string,

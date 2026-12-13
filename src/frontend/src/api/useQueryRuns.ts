@@ -1,9 +1,9 @@
 import { useCallback, useRef, useState } from "react";
+import { runLimited } from "@/utils/runLimited";
+import { ApiError, apiRequest } from "@/api/client";
 import type { ExecuteQueryResponse } from "@/api/hooks";
 import type { SqlStatement } from "@/utils/splitSqlStatements";
 import type { paths } from "@/api/schema";
-import { runLimited } from "@/utils/runLimited";
-import { ApiError, apiRequest } from "@/api/client";
 
 const MAX_CONCURRENCY = 6;
 

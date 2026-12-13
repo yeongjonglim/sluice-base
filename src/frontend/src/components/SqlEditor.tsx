@@ -5,10 +5,10 @@ import { githubDark, githubLight } from "@uiw/codemirror-themes-all";
 import { PostgreSQL, sql } from "@codemirror/lang-sql";
 import { EditorView } from "@codemirror/view";
 import { Prec } from "@codemirror/state";
+import { useSchemaCompletions } from "@/api/hooks";
 import type { Extension } from "@codemirror/state";
 import type { BasicSetupOptions, ReactCodeMirrorRef } from "@uiw/react-codemirror";
 import type React from "react";
-import { useSchemaCompletions } from "@/api/hooks";
 
 const noFocusOutline = EditorView.theme({ "&.cm-focused": { outline: "none" } });
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Box, Group, Tabs, Text, Tooltip } from "@mantine/core";
-import type { RunEntry } from "@/api/useQueryRuns";
 import { ResultGrid } from "@/components/query/ResultGrid";
+import type { RunEntry } from "@/api/useQueryRuns";
 
 function snippet(text: string, max = 36): string {
   const oneLine = text.replace(/\s+/g, " ").trim();

@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MantineProvider } from "@mantine/core";
-import type { ExplainEntry } from "@/api/useExplainRuns";
 import { PlanView } from "@/components/query/PlanView";
 import { ApiError } from "@/api/client";
+import type { ExplainEntry } from "@/api/useExplainRuns";
 
 const entry = (over: Partial<ExplainEntry> = {}): ExplainEntry => ({
   id: "1-0", index: 0, text: "SELECT * FROM users",

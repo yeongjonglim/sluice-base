@@ -1,4 +1,3 @@
-using System.Net.Http.Json;
 using SluiceBase.Core.Permissions;
 
 namespace IntegrationTests.Supports;

@@ -2,8 +2,8 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MantineProvider } from "@mantine/core";
 import React from "react";
-import { Route } from "../update/$id.tsx";
 import { ApiError } from "@/api/client";
+import { Route } from "../update/$id.tsx";
 
 const UpdateDetailPage = (Route as unknown as Record<string, () => React.ReactNode>).component;
 

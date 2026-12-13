@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { SegmentedControl, Stack } from "@mantine/core";
-import type { PlanMetric, PlanNode } from "@/utils/queryPlan";
 import { PlanNodeRow } from "@/components/query/PlanNodeRow";
 import { flattenNodes, hasActuals, inclusiveWeight, nodeWeight } from "@/utils/queryPlan";
+import type { PlanMetric, PlanNode } from "@/utils/queryPlan";
 
 const AUTO_COLLAPSE_NODE_COUNT = 25;
 const NEGLIGIBLE_SHARE = 0.01;

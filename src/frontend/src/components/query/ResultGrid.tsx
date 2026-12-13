@@ -1,8 +1,8 @@
 import { Alert, Box, Code, Skeleton, Stack, Text } from "@mantine/core";
-import type { RunEntry } from "@/api/useQueryRuns";
 import { ApiError } from "@/api/client";
 import { PlanSummaryBadges } from "@/components/query/PlanSummaryBadges";
 import { ResultTable } from "@/components/query/ResultTable";
+import type { RunEntry } from "@/api/useQueryRuns";
 
 export function ResultGrid({ entry }: { entry: RunEntry }) {
   if (entry.status === "pending") {

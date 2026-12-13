@@ -26,7 +26,6 @@ import {
 import { modals } from "@mantine/modals";
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import React, { useState } from "react";
-import type { UpdatePreviewResponse } from "@/api/hooks";
 import { useCompactLayout } from "@/utils/useCompactLayout";
 import { SqlEditor } from "@/components/SqlEditor";
 import { PreviewPane } from "@/components/update/PreviewPane";
@@ -39,6 +38,7 @@ import {
   useRejectUpdate,
   useUpdateRequest,
 } from "@/api/hooks";
+import type { UpdatePreviewResponse } from "@/api/hooks";
 
 export const Route = createFileRoute("/_authed/update/$id")({
   beforeLoad: ({ context }) => {

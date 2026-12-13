@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MantineProvider } from "@mantine/core";
-import type { ExplainEntry } from "@/api/useExplainRuns";
 import { PlanTabs } from "@/components/query/PlanTabs";
+import type { ExplainEntry } from "@/api/useExplainRuns";
 
 function entry(partial: Partial<ExplainEntry> & Pick<ExplainEntry, "id" | "index" | "text">): ExplainEntry {
   return {

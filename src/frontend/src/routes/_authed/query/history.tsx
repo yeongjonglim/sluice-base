@@ -17,9 +17,9 @@ import { notifications } from "@mantine/notifications";
 import { IconAlertTriangle, IconCopy, IconDeviceDesktop, IconPlugConnected, IconShieldLock } from "@tabler/icons-react";
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import type { QueryHistoryFilters, QueryHistoryItem } from "@/api/hooks";
 import { meQueryOptions, useCatalogServer, useQueryHistory } from "@/api/hooks";
 import { useHasPermission } from "@/auth/permission";
+import type { QueryHistoryFilters, QueryHistoryItem } from "@/api/hooks";
 
 type HistorySearch = {
   from?: string;

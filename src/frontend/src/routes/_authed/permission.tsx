@@ -16,7 +16,6 @@ import { IconDots, IconPlugConnectedX, IconUserCheck, IconUserOff } from "@table
 import { modals } from "@mantine/modals";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useState } from "react";
-import type { paths } from "@/api/schema.ts";
 import {
   meQueryOptions,
   useDisableUser,
@@ -29,6 +28,7 @@ import {
   useUsers,
 } from "@/api/hooks";
 import { EffectiveCell } from "@/components/EffectiveCell";
+import type { paths } from "@/api/schema.ts";
 
 const PERMISSION_LABELS: Record<string, { short: string; scope: string; full: string }> = {
   "query:execute": { short: "Query", scope: "read", full: "Run read queries" },

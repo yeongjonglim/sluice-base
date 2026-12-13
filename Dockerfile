@@ -11,7 +11,7 @@ COPY src/frontend/ ./
 RUN npm run build
 
 # Stage 2: Build the .NET API
-FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS api-build
+FROM mcr.microsoft.com/dotnet/sdk:11.0-alpine AS api-build
 WORKDIR /src
 
 # Copy project files first for restore layer caching
@@ -33,7 +33,7 @@ RUN dotnet publish src/SluiceBase.Api/SluiceBase.Api.csproj \
     --no-restore
 
 # Stage 3: Final runtime image
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine AS final
 WORKDIR /app
 
 # postgresql-client provides pg_dump for the schema DDL export feature.

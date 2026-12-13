@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MantineProvider } from "@mantine/core";
-import type { PlanNode } from "@/utils/queryPlan";
 import { PlanTree } from "@/components/query/PlanTree";
+import type { PlanNode } from "@/utils/queryPlan";
 
 // Root is costliest by cost; the deep child is slowest by self-time.
 const node = (over: Partial<PlanNode>): PlanNode => ({
