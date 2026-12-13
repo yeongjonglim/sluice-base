@@ -115,6 +115,12 @@ jobs:
         working-directory: src/frontend
         run: npm ci
 
+      # Runtime dependencies only: dev-tooling advisories are left to Dependabot security updates
+      # so they don't block unrelated PRs.
+      - name: Audit runtime dependencies
+        working-directory: src/frontend
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Run lint
         working-directory: src/frontend
         run: npm run lint
