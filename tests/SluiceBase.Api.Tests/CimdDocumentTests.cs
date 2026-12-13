@@ -220,5 +220,5 @@ public class CimdDocumentTests
         Assert.Equal("chatgpt.com", client?.DisplayName);
     }
 
-    private static JsonElement Parse(string json) => JsonDocument.Parse(json).RootElement.Clone();
+    private static JsonElement Parse(string json) => JsonElement.Parse(json);
 }

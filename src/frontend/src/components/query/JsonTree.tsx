@@ -1,7 +1,7 @@
 import { IconChevronRight } from "@tabler/icons-react";
+import classes from "@/components/query/JsonTree.module.css";
 import type { ReactNode } from "react";
 import type { JsonNode, JsonValue } from "@/utils/jsonValue";
-import classes from "@/components/query/JsonTree.module.css";
 
 interface TreeContext {
   indent: string;

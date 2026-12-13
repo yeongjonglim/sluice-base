@@ -2,14 +2,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, CloseButton, Flex, Group, Highlight, Table, Text, TextInput } from "@mantine/core";
 import { IconDownload, IconSearch, IconTextWrap } from "@tabler/icons-react";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
-import type { PanelAnchor, PanelSide } from "@/components/query/CellValuePopover";
 import { CellValuePopover } from "@/components/query/CellValuePopover";
 import classes from "@/components/query/ResultTable.module.css";
 import { useColumnWidths } from "@/components/query/useColumnWidths";
 import { exportToCsv } from "@/utils/csv.ts";
 import { filterRows } from "@/utils/filterRows";
 import { isJsonDocument } from "@/utils/jsonValue";
+import type { PanelAnchor, PanelSide } from "@/components/query/CellValuePopover";
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 
 // Only ~viewport-worth of rows are ever in the DOM, so switching to a tab with a
 // huge result set — and scrolling it — stays fast regardless of row count. The

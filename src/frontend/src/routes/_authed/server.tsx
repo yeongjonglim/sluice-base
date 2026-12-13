@@ -30,7 +30,6 @@ import {
 } from "@tabler/icons-react";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import React, { useState } from "react";
-import type { ServerItem, TestConnectionResponse } from "@/api/hooks";
 import {
   meQueryOptions,
   useCreateCredential,
@@ -45,6 +44,7 @@ import {
   useUpdateDatabase,
   useUpdateServer,
 } from "@/api/hooks";
+import type { ServerItem, TestConnectionResponse } from "@/api/hooks";
 
 type CredentialItem = ServerItem["credentials"][0];
 type DatabaseItem = ServerItem["databases"][0];

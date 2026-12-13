@@ -15,10 +15,10 @@ SluiceBase is a self-hosted database query gateway. It gives a team controlled, 
 
 ## Architecture
 
-A single Docker container runs the .NET 10 API which also serves the React frontend. The only external dependencies at runtime are a PostgreSQL database (metadata store) and an OIDC provider.
+A single Docker container runs the .NET 11 API which also serves the React frontend. The only external dependencies at runtime are a PostgreSQL database (metadata store) and an OIDC provider.
 
 ```
-Browser → SluiceBase (React SPA + .NET 10 API) → PostgreSQL (metadata)
+Browser → SluiceBase (React SPA + .NET 11 API) → PostgreSQL (metadata)
                                                  → Target databases
                                                  → OIDC provider
 ```
@@ -237,7 +237,7 @@ There is no client self-registration. How SluiceBase treats a client depends on 
 
 SluiceBase uses [.NET Aspire](https://learn.microsoft.com/en-us/dotnet/aspire/) to orchestrate all services locally, including Keycloak and PostgreSQL.
 
-**Prerequisites:** .NET 10 SDK, Node.js 24, Docker
+**Prerequisites:** .NET 11 SDK, Node.js 24, Docker. The AppHost resolves the Aspire dashboard and orchestrator from the [Aspire CLI](https://get.aspire.dev) bundle; if `aspire` is not on your `PATH`, the build fetches the matching CLI through `dnx`.
 
 ```bash
 git clone https://github.com/yeongjonglim/sluice-base.git

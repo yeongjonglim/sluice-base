@@ -1,7 +1,7 @@
 import { Badge, Button, Group, Loader, Modal, Stack, Table, Text, Tooltip } from "@mantine/core";
-import type { McpGrant } from "@/api/hooks";
 import { useMyMcpGrants, useRevokeMyMcpGrant } from "@/api/hooks";
 import { timeAgo } from "@/utils/timeAgo";
+import type { McpGrant } from "@/api/hooks";
 
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
 

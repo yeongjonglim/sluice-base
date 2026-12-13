@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Box, Group, Tabs, Text, Tooltip } from "@mantine/core";
-import type { ExplainEntry } from "@/api/useExplainRuns";
 import { PlanView } from "@/components/query/PlanView";
+import type { ExplainEntry } from "@/api/useExplainRuns";
 
 function snippet(text: string, max = 36): string {
   const oneLine = text.replace(/\s+/g, " ").trim();

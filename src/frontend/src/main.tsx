@@ -12,11 +12,11 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { RouterProvider, createRouter } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
-import type { BrandingValue } from "@/theme/BrandingContext.tsx";
 import { createAppQueryClient } from "@/api/hooks.ts";
 import { createAppTheme } from "@/theme/theme.ts";
 import { BrandingContext } from "@/theme/BrandingContext.tsx";
 import { routeTree } from "@/routeTree.gen.ts";
+import type { BrandingValue } from "@/theme/BrandingContext.tsx";
 // @ts-ignore — generated at build/dev time by @tanstack/router-plugin
 
 declare global {

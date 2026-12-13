@@ -20,7 +20,6 @@ import { notifications } from "@mantine/notifications";
 import { IconDatabase, IconDots, IconShieldLock, IconUser, IconUsers } from "@tabler/icons-react";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useRef, useState } from "react";
-import type { AdminDatabaseItem } from "@/api/hooks";
 import { EffectiveCell } from "@/components/EffectiveCell";
 import {
   meQueryOptions,
@@ -49,6 +48,7 @@ import {
   useUserRoles,
   useUsers,
 } from "@/api/hooks";
+import type { AdminDatabaseItem } from "@/api/hooks";
 
 const SCOPEABLE_PERMISSIONS = [
   { value: "query:execute", label: "Query Execute" },

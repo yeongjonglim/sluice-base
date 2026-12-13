@@ -20,9 +20,9 @@ import {
   IconUser,
 } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
-import type { McpConnectionContext } from "@/components/mcp/mcpClients";
 import { MCP_CLIENTS } from "@/components/mcp/mcpClients";
 import { useBranding } from "@/theme/BrandingContext";
+import type { McpConnectionContext } from "@/components/mcp/mcpClients";
 
 interface TrustItem {
   icon: typeof IconUser;

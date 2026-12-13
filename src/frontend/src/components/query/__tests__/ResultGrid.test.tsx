@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MantineProvider } from "@mantine/core";
-import type { RunEntry } from "@/api/useQueryRuns";
 import { ResultGrid } from "@/components/query/ResultGrid";
 import { ApiError } from "@/api/client";
+import type { RunEntry } from "@/api/useQueryRuns";
 
 function base(): RunEntry {
   return {

@@ -17,9 +17,8 @@ public class CimdClientSourceTests
     private CimdClientSource CreateSource() => new(_fetcher, _time);
 
     private static FetchResult.Ok ValidDocument(TimeSpan? maxAge) => new(
-        JsonDocument.Parse(
-            $$"""{"client_id":"{{ClientId}}","client_name":"Test","token_endpoint_auth_method":"none","redirect_uris":["https://client.example/cb"]}""")
-            .RootElement,
+        JsonElement.Parse(
+            $$"""{"client_id":"{{ClientId}}","client_name":"Test","token_endpoint_auth_method":"none","redirect_uris":["https://client.example/cb"]}"""),
         maxAge);
 
     [Fact]
@@ -89,7 +88,7 @@ public class CimdClientSourceTests
     [Fact]
     public async Task Resolve_OkButFailsValidation_NotFound_NegativeCached()
     {
-        _fetcher.Next = new FetchResult.Ok(JsonDocument.Parse("""{"client_id":"https://other.example/x"}""").RootElement, null);
+        _fetcher.Next = new FetchResult.Ok(JsonElement.Parse("""{"client_id":"https://other.example/x"}"""), null);
         var source = CreateSource();
 
         Assert.IsType<ClientResolution.NotFound>(await source.ResolveAsync(ClientUrl, Ct));

@@ -2,11 +2,11 @@ import { useMemo } from "react";
 import { Alert, Code, Collapse, Stack, Text, UnstyledButton } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { IconChevronRight } from "@tabler/icons-react";
-import type { ExplainEntry } from "@/api/useExplainRuns";
 import { ApiError } from "@/api/client";
 import { PlanSummaryBadges } from "@/components/query/PlanSummaryBadges";
 import { PlanTree } from "@/components/query/PlanTree";
 import { parsePlan } from "@/utils/queryPlan";
+import type { ExplainEntry } from "@/api/useExplainRuns";
 
 function prettyJson(raw: string): string {
   try {

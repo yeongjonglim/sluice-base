@@ -48,7 +48,7 @@ var web = builder.AddViteApp("web", "../frontend")
     .WithNpm(install: true)
     .WithHttpEndpoint(port: 5173);
 
-var api = builder.AddProject<Projects.SluiceBase_Api>("api")
+var api = builder.AddDotnetProject("api", "../SluiceBase.Api/SluiceBase.Api.csproj")
     .WithReference(metadataDb, "Metadata").WaitFor(metadataDb)
     .WithEnvironment("Oidc__Authority",
         ReferenceExpression.Create($"{keycloak.GetEndpoint("http")}/realms/sluicebase"))

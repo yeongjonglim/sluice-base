@@ -1,10 +1,10 @@
 import { useCallback, useRef, useState } from "react";
-import type { ExplainResponse } from "@/api/hooks";
-import type { SqlStatement } from "@/utils/splitSqlStatements";
-import type { paths } from "@/api/schema";
 import { runLimited } from "@/utils/runLimited";
 import { apiRequest } from "@/api/client";
 import { isBlocked } from "@/api/useQueryRuns";
+import type { ExplainResponse } from "@/api/hooks";
+import type { SqlStatement } from "@/utils/splitSqlStatements";
+import type { paths } from "@/api/schema";
 
 const MAX_CONCURRENCY = 6;
 

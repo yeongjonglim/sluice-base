@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 import Dagre from "@dagrejs/dagre";
 import { Background, Controls, MiniMap, ReactFlow, useEdgesState, useNodesState } from "@xyflow/react";
-import type { Edge } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import type { SchemaTree, TableNode as TableNodeType } from "@/components/erd/buildErdModel";
 import { buildErdModel } from "@/components/erd/buildErdModel";
 import { TableNode } from "@/components/erd/TableNode";
+import type { Edge } from "@xyflow/react";
+import type { SchemaTree, TableNode as TableNodeType } from "@/components/erd/buildErdModel";
 
 const nodeTypes = { table: TableNode };
 

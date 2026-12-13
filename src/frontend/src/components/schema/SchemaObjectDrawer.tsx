@@ -1,6 +1,6 @@
 import { Drawer, Group, Stack, Text } from "@mantine/core";
-import type { ReactNode } from "react";
 import { SqlEditor } from "@/components/SqlEditor";
+import type { ReactNode } from "react";
 
 interface Column {
   name: string;

@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -533,7 +532,7 @@ public sealed class McpToolsTests(SluiceBaseStackFactory factory)
             var result = await mcpClient.CallToolAsync(
                 "preview_update_request", new Dictionary<string, object?> { ["id"] = id }, cancellationToken: ct);
             Assert.NotEqual(true, result.IsError);
-            return JsonDocument.Parse(ContentText(result)).RootElement;
+            return JsonElement.Parse(ContentText(result));
         }
 
         // The MCP SDK omits null properties, so a successful preview has no "error" at all.

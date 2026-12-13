@@ -1,6 +1,6 @@
 import { Alert, Tabs, Text } from "@mantine/core";
-import type { UpdatePreviewResponse } from "@/api/hooks";
 import { ResultTable } from "@/components/query/ResultTable";
+import type { UpdatePreviewResponse } from "@/api/hooks";
 
 export function PreviewResults({ result }: { result: UpdatePreviewResponse }) {
   if (result.error) {

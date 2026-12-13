@@ -7,12 +7,12 @@ import {
   IconShieldOff,
 } from "@tabler/icons-react";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
-import classes from "./Home.module.css";
-import type { ReactNode } from "react";
 import { useCatalogServer, useQueryHistory, useUpdateRequests } from "@/api/hooks";
 import { useAuth } from "@/auth/hooks/useAuth.tsx";
 import { useHasPermission } from "@/auth/permission.ts";
 import { timeAgo } from "@/utils/timeAgo";
+import classes from "./Home.module.css";
+import type { ReactNode } from "react";
 
 export const Route = createFileRoute("/_authed/")({
   component: HomePage,

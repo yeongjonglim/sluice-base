@@ -7,12 +7,12 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { notifications } from "@mantine/notifications";
-import type { SQLNamespace } from "@codemirror/lang-sql";
-import type { paths } from "./schema.ts";
 import { ApiError, apiRequest } from "@/api/client";
 import { isBlocked } from "@/api/useQueryRuns";
 import { downloadTextFile } from "@/utils/download";
 import { quoteSqlIdentifier } from "@/utils/quoteSqlIdentifier";
+import type { paths } from "./schema.ts";
+import type { SQLNamespace } from "@codemirror/lang-sql";
 
 export function createAppQueryClient(): QueryClient {
   return new QueryClient({
