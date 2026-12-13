@@ -11,7 +11,9 @@ namespace SluiceBase.Api.Mcp.Tools;
 internal sealed class DatabaseTools
 {
     [McpServerTool(Name = "list_databases", Title = "List databases", ReadOnly = true, OpenWorld = false)]
-    [Description("List databases the authenticated user can query, grouped by server.")]
+    [Description("List databases the authenticated user has access to, grouped by server. Each database lists the " +
+        "permissions held on it: query:execute is needed for get_schema and run_query, update:submit (on a " +
+        "database with canWrite) for submit_update_request.")]
     public static async Task<object> ListDatabases(
         ICatalogService catalog, ICurrentUserAccessor currentUser, CancellationToken ct)
     {

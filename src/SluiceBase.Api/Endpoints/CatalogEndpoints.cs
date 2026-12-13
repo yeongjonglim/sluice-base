@@ -33,5 +33,6 @@ internal static class CatalogEndpoints
     public sealed record CatalogDatabaseItem(
         DatabaseId Id,
         string DisplayName,
-        bool CanWrite);
+        bool CanWrite,
+        IReadOnlyList<string> Permissions);
 }

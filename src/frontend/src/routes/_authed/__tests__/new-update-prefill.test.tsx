@@ -43,7 +43,7 @@ vi.mock("@/api/hooks", () => ({
       servers: [
         {
           name: "Prod",
-          databases: [{ id: "db-abc", displayName: "users", canWrite: true }],
+          databases: [{ id: "db-abc", displayName: "users", canWrite: true, permissions: ["update:submit"] }],
         },
       ],
     },
