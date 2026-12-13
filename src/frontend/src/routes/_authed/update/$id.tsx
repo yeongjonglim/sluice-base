@@ -25,7 +25,7 @@ import {
 } from "@tabler/icons-react";
 import { modals } from "@mantine/modals";
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
-import React, { useState } from "react";
+import { useState } from "react";
 import { useCompactLayout } from "@/utils/useCompactLayout";
 import { SqlEditor } from "@/components/SqlEditor";
 import { PreviewPane } from "@/components/update/PreviewPane";
@@ -38,6 +38,7 @@ import {
   useRejectUpdate,
   useUpdateRequest,
 } from "@/api/hooks";
+import type { ReactNode } from "react";
 import type { UpdatePreviewResponse } from "@/api/hooks";
 
 export const Route = createFileRoute("/_authed/update/$id")({
@@ -207,7 +208,7 @@ function UpdateDetailPage() {
   // Single-shot lifecycle events come from the request's columns; repeatable
   // Previewed events come from the append-only event log. Both are merged and
   // sorted chronologically.
-  const eventItems: Array<{ ts: string; node: React.ReactNode }> = (
+  const eventItems: Array<{ ts: string; node: ReactNode }> = (
     [
       r.status !== "Pending" && r.reviewedAt
         ? {
@@ -299,9 +300,9 @@ function UpdateDetailPage() {
           </Timeline.Item>
         ),
       })),
-    ] as Array<{ ts: string; node: React.ReactNode } | null>
+    ] as Array<{ ts: string; node: ReactNode } | null>
   )
-    .filter((x): x is { ts: string; node: React.ReactNode } => x !== null)
+    .filter((x): x is { ts: string; node: ReactNode } => x !== null)
     .sort((a, b) => new Date(a.ts).getTime() - new Date(b.ts).getTime());
 
   const timeline = (
