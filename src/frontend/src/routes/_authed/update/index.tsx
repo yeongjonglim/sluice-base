@@ -77,7 +77,7 @@ function UpdateListPage() {
   const navigate = useNavigate();
   const [submitterSearch, setSubmitterSearch] = useState("");
 
-  const servers = useCatalogServer();
+  const servers = useCatalogServer(["update:submit", "update:approve", "update:execute"]);
   const filters: UpdateRequestFilters = {
     from: search.from,
     to: search.to,

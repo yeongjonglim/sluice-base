@@ -979,6 +979,7 @@ export interface components {
             id: components["schemas"]["DatabaseId"];
             displayName: string;
             canWrite: boolean;
+            permissions: string[];
         };
         CatalogServerItem: {
             id: components["schemas"]["ServerId"];

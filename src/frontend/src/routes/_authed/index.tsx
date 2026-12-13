@@ -194,7 +194,7 @@ function RecentQueries() {
   );
 }
 
-function Databases({ canQuery }: { canQuery: boolean }) {
+function Databases() {
   const catalog = useCatalogServer();
   const rows = (catalog.data?.servers ?? []).flatMap((server) =>
     server.databases.map((database) => ({ ...database, serverName: server.name })),
@@ -240,7 +240,7 @@ function Databases({ canQuery }: { canQuery: boolean }) {
               {database.canWrite ? " · writable" : ""}
             </Text>
           </Box>
-          {canQuery && (
+          {database.permissions.includes("query:execute") && (
             <Button
               component={Link}
               to="/query"
@@ -301,7 +301,7 @@ function HomePage() {
       {hasWork && (
         <SimpleGrid cols={{ base: 1, md: 2 }} spacing="lg">
           {showsHistory && <RecentQueries />}
-          <Databases canQuery={canQuery} />
+          <Databases />
         </SimpleGrid>
       )}
     </Stack>

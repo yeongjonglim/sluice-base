@@ -135,6 +135,29 @@ public class AccessResolverTests(SluiceBaseStackFactory factory)
     }
 
     [Fact]
+    public async Task DatabasePermissions_UnionsDirectAndGroupPerDatabase()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var (user, dbId) = await SeedAsync(async (db, u, d) =>
+        {
+            db.UserDatabaseRoles.Add(UserDatabaseRole.Grant(u, Permissions.UpdateSubmit, d, null, DateTimeOffset.UtcNow));
+            var group = AccessGroup.Create($"grp-{Guid.NewGuid():N}", null, null, DateTimeOffset.UtcNow);
+            db.AccessGroups.Add(group);
+            db.AccessGroupMembers.Add(AccessGroupMember.Add(group.Id, u, null, DateTimeOffset.UtcNow));
+            db.AccessGroupDatabaseRoles.Add(
+                AccessGroupDatabaseRole.Grant(group.Id, Permissions.QueryExecute, d, null, DateTimeOffset.UtcNow));
+            db.AccessGroupDatabaseRoles.Add(
+                AccessGroupDatabaseRole.Grant(group.Id, Permissions.UpdateSubmit, d, null, DateTimeOffset.UtcNow));
+            await Task.CompletedTask;
+        }, ct);
+
+        await using var db = await AccessGroupTestHelper.CreateMetadataDbContextAsync(factory, ct);
+        var result = await ResolverOver(db).DatabasePermissionsAsync(user, ct);
+        var permissions = Assert.Single(result, kv => kv.Key == dbId).Value;
+        Assert.Equal([Permissions.QueryExecute, Permissions.UpdateSubmit], permissions.Order(StringComparer.Ordinal));
+    }
+
+    [Fact]
     public async Task EffectivePermissions_IncludesDirectAndGroupGlobalAndScopeable()
     {
         var ct = TestContext.Current.CancellationToken;

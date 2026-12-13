@@ -80,6 +80,21 @@ internal sealed class AccessResolver(AppDbContext db) : IAccessResolver
         return ids.ToHashSet();
     }
 
+    public async Task<IReadOnlyDictionary<DatabaseId, IReadOnlySet<string>>> DatabasePermissionsAsync(
+        UserId user, CancellationToken ct)
+    {
+        var direct = db.UserDatabaseRoles
+            .Where(r => r.UserId == user)
+            .Select(r => new { r.DatabaseId, r.Permission });
+        var viaGroup = db.AccessGroupDatabaseRoles
+            .Where(r => MemberGroupIds(user).Contains(r.GroupId))
+            .Select(r => new { r.DatabaseId, r.Permission });
+        var rows = await direct.Union(viaGroup).ToListAsync(ct);
+        return rows
+            .GroupBy(r => r.DatabaseId)
+            .ToDictionary(g => g.Key, IReadOnlySet<string> (g) => g.Select(r => r.Permission).ToHashSet());
+    }
+
     public async Task<IReadOnlySet<string>> EffectivePermissionsAsync(UserId user, CancellationToken ct)
     {
         var directGlobal = db.UserPermissions.Where(p => p.UserId == user).Select(p => p.Permission);

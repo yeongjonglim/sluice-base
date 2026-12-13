@@ -12,6 +12,7 @@ import { isBlocked } from "@/api/useQueryRuns";
 import { downloadTextFile } from "@/utils/download";
 import { quoteSqlIdentifier } from "@/utils/quoteSqlIdentifier";
 import type { paths } from "./schema.ts";
+import type { Permission } from "@/auth/permission";
 import type { SQLNamespace } from "@codemirror/lang-sql";
 
 export function createAppQueryClient(): QueryClient {
@@ -215,7 +216,9 @@ function formatApiError(error: ApiError): string {
 export type CatalogServersResponse =
   paths["/api/catalog/server"]["get"]["responses"][200]["content"]["application/json"];
 
-export function useCatalogServer() {
+// `anyOf` narrows the catalog to databases where the user holds at least one of the given
+// per-database permissions, dropping servers left empty, so pickers only offer usable options.
+export function useCatalogServer(anyOf?: Array<Permission>) {
   return useQuery({
     queryKey: ["catalog", "server"] as const,
     queryFn: () => apiRequest<void, CatalogServersResponse>("/api/catalog/server"),
@@ -224,8 +227,11 @@ export function useCatalogServer() {
         .sort((a, b) => a.name.localeCompare(b.name))
         .map((s) => ({
           ...s,
-          databases: [...s.databases].sort((a, b) => a.displayName.localeCompare(b.displayName)),
-        })),
+          databases: [...s.databases]
+            .filter((d) => !anyOf || anyOf.some((p) => d.permissions.includes(p)))
+            .sort((a, b) => a.displayName.localeCompare(b.displayName)),
+        }))
+        .filter((s) => !anyOf || s.databases.length > 0),
     }),
   });
 }

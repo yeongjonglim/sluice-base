@@ -9,8 +9,8 @@ const HomePage = (Route as unknown as Record<string, () => React.ReactNode>).com
 vi.mock("@tanstack/react-router", () => ({
   createFileRoute: () => (opts: unknown) => opts,
   useNavigate: () => vi.fn(),
-  Link: ({ to, children }: { to: string; children: React.ReactNode }) =>
-    React.createElement("a", { href: to }, children),
+  Link: ({ to, children, ...rest }: { to: string; children: React.ReactNode }) =>
+    React.createElement("a", { ...rest, href: to }, children),
 }));
 
 let permissions: Array<string> = [];
@@ -54,7 +54,10 @@ const CATALOG = {
     {
       id: "srv-1",
       name: "orders-primary",
-      databases: [{ id: "db-orders", displayName: "orders", canWrite: true }],
+      databases: [
+        { id: "db-orders", displayName: "orders", canWrite: true, permissions: ["query:execute"] },
+        { id: "db-billing", displayName: "billing", canWrite: true, permissions: ["update:approve"] },
+      ],
     },
   ],
 };
@@ -101,8 +104,17 @@ describe("HomePage", () => {
     expect(screen.getByText("Backfill missing shipment carriers")).toBeInTheDocument();
     expect(screen.getByText("Recent queries")).toBeInTheDocument();
     expect(screen.getByText("Your databases")).toBeInTheDocument();
-    expect(screen.getByText(/orders-primary/)).toBeInTheDocument();
+    expect(screen.getAllByText(/orders-primary/).length).toBeGreaterThan(0);
     expect(screen.queryByText("No access yet")).toBeNull();
+  });
+
+  it("offers the Query shortcut only on databases the user can query", () => {
+    permissions = ["query:execute", "update:approve"];
+    render(React.createElement(HomePage), { wrapper: Wrapper });
+
+    expect(screen.getByLabelText("Query orders")).toBeInTheDocument();
+    expect(screen.getByText("billing")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Query billing")).toBeNull();
   });
 
   it("explains the empty queue instead of leaving a blank panel", () => {

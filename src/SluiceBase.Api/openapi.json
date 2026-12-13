@@ -2504,7 +2504,8 @@
         "required": [
           "id",
           "displayName",
-          "canWrite"
+          "canWrite",
+          "permissions"
         ],
         "type": "object",
         "properties": {
@@ -2516,6 +2517,12 @@
           },
           "canWrite": {
             "type": "boolean"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },

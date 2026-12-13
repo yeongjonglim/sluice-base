@@ -10,5 +10,6 @@ internal interface IAccessResolver
     Task<bool> HasAnyDatabasePermissionAsync(UserId user, DatabaseId db, IReadOnlyCollection<string> permissions, CancellationToken ct);
     Task<IReadOnlySet<DatabaseId>> DatabasesWithPermissionAsync(UserId user, string permission, CancellationToken ct);
     Task<IReadOnlySet<DatabaseId>> DatabasesWithAnyScopeableAsync(UserId user, CancellationToken ct);
+    Task<IReadOnlyDictionary<DatabaseId, IReadOnlySet<string>>> DatabasePermissionsAsync(UserId user, CancellationToken ct);
     Task<IReadOnlySet<string>> EffectivePermissionsAsync(UserId user, CancellationToken ct);
 }

@@ -53,8 +53,8 @@ describe("useCatalogServer", () => {
           id: "abc",
           name: "Blue",
           databases: [
-            { id: "db-1", displayName: "Blue App DB", canWrite: false },
-            { id: "db-2", displayName: "Blue Write DB", canWrite: true },
+            { id: "db-1", displayName: "Blue App DB", canWrite: false, permissions: ["query:execute"] },
+            { id: "db-2", displayName: "Blue Write DB", canWrite: true, permissions: ["update:submit"] },
           ],
         },
       ],
@@ -73,6 +73,36 @@ describe("useCatalogServer", () => {
     expect(server!.databases[1].canWrite).toBe(true);
     expect("host" in server!).toBe(false);
     expect("credentials" in server!).toBe(false);
+  });
+
+  it("narrows to databases holding any of the given permissions and drops emptied servers", async () => {
+    vi.mocked(apiRequest).mockResolvedValue({
+      servers: [
+        {
+          id: "s-1",
+          name: "Alpha",
+          databases: [
+            { id: "db-q", displayName: "Queryable", canWrite: false, permissions: ["query:execute"] },
+            { id: "db-a", displayName: "Audited", canWrite: false, permissions: ["query:audit"] },
+            { id: "db-u", displayName: "Approver", canWrite: true, permissions: ["update:approve"] },
+          ],
+        },
+        {
+          id: "s-2",
+          name: "Beta",
+          databases: [
+            { id: "db-w", displayName: "Writer", canWrite: true, permissions: ["update:submit"] },
+          ],
+        },
+      ],
+    });
+
+    const { result } = renderHook(() => useCatalogServer(["query:execute", "query:audit"]), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    const servers = result.current.data?.servers ?? [];
+    expect(servers.map((s) => s.name)).toEqual(["Alpha"]);
+    expect(servers[0].databases.map((d) => d.id)).toEqual(["db-a", "db-q"]);
   });
 });
 

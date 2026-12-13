@@ -191,7 +191,11 @@ export function QueryPage() {
     <>
       {/* Database picker stays fixed at the panel width; it never scrolls with long names. */}
       <Box p="xs" style={{ flexShrink: 0 }}>
-        <DatabaseSelect value={selectedDatabaseId} onChange={setSelectedDatabaseId} />
+        <DatabaseSelect
+          value={selectedDatabaseId}
+          onChange={setSelectedDatabaseId}
+          permission="query:execute"
+        />
       </Box>
       {/* Schema tree scrolls on its own — long table/column names extend horizontally here.
           scrollbarGutter keeps the (hover-revealed) scrollbar from overlapping the sticky

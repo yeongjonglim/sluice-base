@@ -26,6 +26,13 @@ public class CatalogEndpointTests(SluiceBaseStackFactory factory)
 
     private async Task<(AuthenticatedSession Session, string Xsrf, string DatabaseId)> AdminSessionWithDatabaseAsync(CancellationToken ct)
     {
+        var (session, xsrf, _, _, databaseId) = await AdminSessionWithServerAndDatabaseAsync(ct);
+        return (session, xsrf, databaseId);
+    }
+
+    private async Task<(AuthenticatedSession Session, string Xsrf, string AdminUserId, string ServerId, string DatabaseId)>
+        AdminSessionWithServerAndDatabaseAsync(CancellationToken ct)
+    {
         var session = await LoginHelper.SignInAsync("alice", "dev", ct);
         var xsrf = await session.FetchXsrfTokenAsync(ct);
 
@@ -59,7 +66,7 @@ public class CatalogEndpointTests(SluiceBaseStackFactory factory)
         dbResp.EnsureSuccessStatusCode();
         var db = (await dbResp.Content.ReadFromJsonAsync<DatabaseBody>(ct))!;
 
-        return (session, xsrf, db.Id);
+        return (session, xsrf, alice.Id, server.Id, db.Id);
     }
 
     [Fact]
@@ -143,14 +150,51 @@ public class CatalogEndpointTests(SluiceBaseStackFactory factory)
     }
 
     [Fact]
+    public async Task GetCatalog_ExcludesDatabasesWithoutRole_ForServerManage()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var (session, _, _, _, databaseId) = await AdminSessionWithServerAndDatabaseAsync(ct);
+        using var _ = session;
+
+        // server:manage administers the registry but grants no query/update access on its own.
+        var catalog = await session.Client.GetFromJsonAsync<CatalogEndpoints.CatalogServersResponse>("/api/catalog/server", ct);
+        Assert.DoesNotContain(catalog!.Servers.SelectMany(s => s.Databases), d => d.Id.ToString() == databaseId);
+    }
+
+    [Fact]
+    public async Task GetCatalog_ListsPermissionsHeldOnEachDatabase()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var (adminSession, adminXsrf, databaseId) = await AdminSessionWithDatabaseAsync(ct);
+        using var admin = adminSession;
+
+        using var bobSession = await LoginHelper.SignInAsync("bob", "dev", ct);
+        await bobSession.Client.GetAsync("/api/me", ct);
+
+        var users = await admin.Client.GetFromJsonAsync<ListUserBody>("/api/admin/user", ct);
+        var bob = users!.Users.Single(u => u.Email == "bob@example.com");
+
+        await DatabaseRoleTestHelper.AssignByDatabaseAsync(admin, bob.Id, Permissions.UpdateApprove, databaseId, adminXsrf, ct);
+        await DatabaseRoleTestHelper.AssignByDatabaseAsync(admin, bob.Id, Permissions.UpdateSubmit, databaseId, adminXsrf, ct);
+
+        var catalog = await bobSession.Client.GetFromJsonAsync<CatalogEndpoints.CatalogServersResponse>("/api/catalog/server", ct);
+        var database = Assert.Single(catalog!.Servers.SelectMany(s => s.Databases), d => d.Id.ToString() == databaseId);
+        Assert.Equal([Permissions.UpdateApprove, Permissions.UpdateSubmit], database.Permissions);
+    }
+
+    [Fact]
     public async Task GetCatalog_ExcludesDisabledServers()
     {
         var ct = TestContext.Current.CancellationToken;
-        var (session, xsrf, _) = await AdminSessionWithDatabaseAsync(ct);
+        var (session, xsrf, aliceId, serverId, databaseId) = await AdminSessionWithServerAndDatabaseAsync(ct);
         using var _ = session;
 
+        await DatabaseRoleTestHelper.AssignByDatabaseAsync(session, aliceId, Permissions.QueryExecute, databaseId, xsrf, ct);
+        var before = await session.Client.GetFromJsonAsync<CatalogEndpoints.CatalogServersResponse>("/api/catalog/server", ct);
+        Assert.Contains(before!.Servers, s => s.Id.ToString() == serverId);
+
         var list = await session.Client.GetFromJsonAsync<ServerEndpoints.ListServersResponse>("/api/server", ct);
-        var srv = list!.Servers[0];
+        var srv = list!.Servers.Single(s => s.Id.ToString() == serverId);
         using var disableReq = MutationRequest(HttpMethod.Put, $"/api/server/{srv.Id}", xsrf,
             new ServerEndpoints.UpdateServerRequest(srv.Name, srv.Host, srv.Port, srv.Kind, true));
         (await session.Client.SendAsync(disableReq, ct)).EnsureSuccessStatusCode();
@@ -163,8 +207,10 @@ public class CatalogEndpointTests(SluiceBaseStackFactory factory)
     public async Task GetCatalog_ResponseDoesNotContainSensitiveFields()
     {
         var ct = TestContext.Current.CancellationToken;
-        var (session, _, _) = await AdminSessionWithDatabaseAsync(ct);
+        var (session, xsrf, aliceId, _, databaseId) = await AdminSessionWithServerAndDatabaseAsync(ct);
         using var _ = session;
+
+        await DatabaseRoleTestHelper.AssignByDatabaseAsync(session, aliceId, Permissions.QueryExecute, databaseId, xsrf, ct);
 
         var raw = await session.Client.GetStringAsync("/api/catalog/server", ct);
         Assert.DoesNotContain("\"host\"", raw);

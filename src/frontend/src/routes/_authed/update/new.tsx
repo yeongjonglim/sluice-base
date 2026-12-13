@@ -58,7 +58,7 @@ interface NewUpdateFormProps {
 
 export function NewUpdateForm({ initialDatabaseId, initialSqlText, sourceRequestId }: NewUpdateFormProps) {
   const navigate = useNavigate();
-  const servers = useCatalogServer();
+  const servers = useCatalogServer(["update:submit"]);
   const submit = useSubmitUpdate();
 
   const [databaseId, setDatabaseId] = useState<string | null>(initialDatabaseId);

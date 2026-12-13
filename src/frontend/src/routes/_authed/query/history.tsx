@@ -89,7 +89,7 @@ export function QueryHistoryPage() {
   const canAudit = useHasPermission("query:audit");
   const [userSearch, setUserSearch] = useState("");
 
-  const servers = useCatalogServer();
+  const servers = useCatalogServer(["query:execute", "query:audit"]);
   const filters: QueryHistoryFilters = {
     from: search.from,
     to: search.to,

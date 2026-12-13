@@ -73,7 +73,11 @@ function DiagramPage() {
       <Box p="xs" style={{ borderBottom: "1px solid var(--mantine-color-default-border)" }}>
         <Group justify="space-between" wrap="nowrap">
           <Group gap="xs" wrap="nowrap">
-            <DatabaseSelect value={selectedDatabaseId} onChange={setSelectedDatabaseId} />
+            <DatabaseSelect
+              value={selectedDatabaseId}
+              onChange={setSelectedDatabaseId}
+              permission="query:execute"
+            />
             {allSchemaNames.length > 1 && (
               <SchemaSelect
                 schemas={allSchemaNames}
