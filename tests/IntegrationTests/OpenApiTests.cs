@@ -19,7 +19,7 @@ public class OpenApiTests(SluiceBaseStackFactory factory)
         var body = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
         using var doc = JsonDocument.Parse(body);
 
-        Assert.Equal("3.1.2", doc.RootElement.GetProperty("openapi").GetString());
+        Assert.Equal("3.2.0", doc.RootElement.GetProperty("openapi").GetString());
         Assert.True(doc.RootElement.TryGetProperty("paths", out _));
     }
 }

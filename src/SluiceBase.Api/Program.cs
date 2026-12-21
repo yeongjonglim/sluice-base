@@ -45,8 +45,6 @@ builder.Services.ConfigureHttpJsonOptions(options => { options.SerializerOptions
 
 builder.Services.AddOpenApi(x =>
 {
-    // .NET 11 defaults to OpenAPI 3.2, which openapi-typescript (frontend schema.ts codegen) cannot read yet.
-    x.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_1;
     x.MapVogenTypesInOpenApiTransformers();
     x.AddStringEnumSchemaTransformer();
     x.AddNullableArrayItemsSchemaTransformer();

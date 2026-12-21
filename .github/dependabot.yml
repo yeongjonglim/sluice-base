@@ -41,10 +41,11 @@ updates:
     reviewers:
       - yeongjonglim
     ignore:
-      # TypeScript is pinned to v5: openapi-typescript is not yet compatible with
-      # TS v6, so the v5 -> v6 major jump breaks the openapi.json -> schema.ts
-      # codegen. Allow minor/patch bumps within v5 but block the major. Remove this
-      # ignore once openapi-typescript ships TS v6 support.
+      # TypeScript is pinned to v6: TS 7 drops the JS compiler API that
+      # openapi-typescript (schema.ts codegen, now unmaintained) and the classic
+      # typescript-eslint parser need. Remove this ignore once typescript-eslint
+      # supports TS 7 outside its experimental backends and schema.ts codegen no
+      # longer needs the classic compiler.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
     groups:
