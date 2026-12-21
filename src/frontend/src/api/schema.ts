@@ -925,7 +925,8 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        AccessGroupId: unknown;
+        /** Format: uuid */
+        AccessGroupId: string;
         AddCredentialRequest: {
             label: string;
             username: string;
@@ -1217,7 +1218,8 @@ export interface components {
         QueryHistoryResponse: {
             items: components["schemas"]["QueryHistoryItem"][];
         };
-        QueryLogId: unknown;
+        /** Format: uuid */
+        QueryLogId: string;
         /** @enum {string} */
         QueryLogStatus: "Unknown" | "Success" | "Error" | "Timeout" | "Blocked";
         QueryPlanResponse: {
@@ -1274,7 +1276,8 @@ export interface components {
             schemas: components["schemas"]["SchemaInfo"][];
             extensions: components["schemas"]["ExtensionInfo"][];
         };
-        SensitiveColumnId: unknown;
+        /** Format: uuid */
+        SensitiveColumnId: string;
         SensitiveColumnItem: {
             id: components["schemas"]["SensitiveColumnId"];
             schemaName: string;
@@ -1443,7 +1446,8 @@ export interface components {
             submittedAt: string;
             execSuccess: null | boolean;
         };
-        UserColumnBypassId: unknown;
+        /** Format: uuid */
+        UserColumnBypassId: string;
         /** Format: uuid */
         UserId: string;
         UserRoleListResponse: {

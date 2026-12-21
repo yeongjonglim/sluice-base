@@ -1,5 +1,5 @@
 {
-  "openapi": "3.1.2",
+  "openapi": "3.2.0",
   "info": {
     "title": "SluiceBase.Api | v1",
     "version": "1.0.0"
@@ -2291,7 +2291,10 @@
   },
   "components": {
     "schemas": {
-      "AccessGroupId": { },
+      "AccessGroupId": {
+        "type": "string",
+        "format": "uuid"
+      },
       "AddCredentialRequest": {
         "required": [
           "label",
@@ -3551,7 +3554,10 @@
           }
         }
       },
-      "QueryLogId": { },
+      "QueryLogId": {
+        "type": "string",
+        "format": "uuid"
+      },
       "QueryLogStatus": {
         "enum": [
           "Unknown",
@@ -3832,7 +3838,10 @@
           }
         }
       },
-      "SensitiveColumnId": { },
+      "SensitiveColumnId": {
+        "type": "string",
+        "format": "uuid"
+      },
       "SensitiveColumnItem": {
         "required": [
           "id",
@@ -4659,7 +4668,10 @@
           }
         }
       },
-      "UserColumnBypassId": { },
+      "UserColumnBypassId": {
+        "type": "string",
+        "format": "uuid"
+      },
       "UserId": {
         "type": "string",
         "format": "uuid"
