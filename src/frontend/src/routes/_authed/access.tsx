@@ -205,7 +205,7 @@ export function UserRolePanel({
     if (!role) return { fromDirect: false, fromGroups: [] as Array<{ groupId: string; name: string }> };
     return {
       fromDirect: role.fromDirect,
-      fromGroups: role.fromGroups.map((g) => ({ groupId: g.groupId as string, name: g.name })),
+      fromGroups: role.fromGroups.map((g) => ({ groupId: g.groupId, name: g.name })),
     };
   }
 
@@ -327,7 +327,7 @@ export function DatabaseRolePanel({
     if (!role) return { fromDirect: false, fromGroups: [] as Array<{ groupId: string; name: string }> };
     return {
       fromDirect: role.fromDirect,
-      fromGroups: role.fromGroups.map((g) => ({ groupId: g.groupId as string, name: g.name })),
+      fromGroups: role.fromGroups.map((g) => ({ groupId: g.groupId, name: g.name })),
     };
   }
 
@@ -488,7 +488,7 @@ function SensitiveColumnsPanel({ database }: { database: AdminDatabaseItem & { s
 
       {(cols.data?.columns ?? []).map((col) => (
         <Stack
-          key={col.id as string}
+          key={col.id}
           gap={4}
           p="xs"
           style={{ border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 }}
@@ -501,7 +501,7 @@ function SensitiveColumnsPanel({ database }: { database: AdminDatabaseItem & { s
               size="xs"
               color="red"
               variant="light"
-              onClick={() => unmark.mutate({ databaseId: database.id, sensitiveColumnId: col.id as string })}
+              onClick={() => unmark.mutate({ databaseId: database.id, sensitiveColumnId: col.id })}
             >
               Remove
             </Button>
@@ -518,7 +518,7 @@ function SensitiveColumnsPanel({ database }: { database: AdminDatabaseItem & { s
               </Table.Thead>
               <Table.Tbody>
                 {col.bypasses.map((b) => (
-                  <Table.Tr key={b.id as string}>
+                  <Table.Tr key={b.id}>
                     <Table.Td>{b.userEmail ?? b.userId}</Table.Td>
                     <Table.Td>{new Date(b.grantedAt).toLocaleDateString()}</Table.Td>
                     <Table.Td>
@@ -529,7 +529,7 @@ function SensitiveColumnsPanel({ database }: { database: AdminDatabaseItem & { s
                         onClick={() =>
                           revokeBypass.mutate({
                             databaseId: database.id,
-                            sensitiveColumnId: col.id as string,
+                            sensitiveColumnId: col.id,
                             userId: b.userId,
                           })
                         }
@@ -549,7 +549,7 @@ function SensitiveColumnsPanel({ database }: { database: AdminDatabaseItem & { s
             data={(users.data?.users ?? []).map((u) => ({ value: u.id, label: u.email ?? u.id }))}
             onChange={(userId) => {
               if (userId) {
-                grantBypass.mutate({ databaseId: database.id, sensitiveColumnId: col.id as string, userId });
+                grantBypass.mutate({ databaseId: database.id, sensitiveColumnId: col.id, userId });
               }
             }}
             clearable
@@ -607,8 +607,8 @@ export function GroupsTab() {
         </Group>
         {(groups.data?.groups ?? []).map((g) => (
           <Button
-            key={g.id as string}
-            variant={selectedGroupId === (g.id as string) ? "filled" : "subtle"}
+            key={g.id}
+            variant={selectedGroupId === g.id ? "filled" : "subtle"}
             size="xs"
             justify="left"
             leftSection={<IconUsers size={12} />}
@@ -617,7 +617,7 @@ export function GroupsTab() {
                 {g.memberCount}
               </Badge>
             }
-            onClick={() => setSelectedGroupId(g.id as string)}
+            onClick={() => setSelectedGroupId(g.id)}
           >
             {g.name}
           </Button>
@@ -625,7 +625,7 @@ export function GroupsTab() {
       </Stack>
       <Stack flex={1} gap="md">
         {selectedGroup ? (
-          <GroupPanel key={selectedGroup.id as string} groupId={selectedGroup.id as string} />
+          <GroupPanel key={selectedGroup.id} groupId={selectedGroup.id} />
         ) : (
           <Text c="dimmed" size="sm">Select a group to manage its members and permissions.</Text>
         )}
