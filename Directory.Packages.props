@@ -56,5 +56,8 @@
     <PackageVersion Include="Vogen" Version="8.0.7" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <!-- Lift YamlDotNet past GHSA-r5w3-c3gf-w53h: Aspire.Hosting still pulls the vulnerable 18.1.0. Drop this once
+         Aspire.Hosting depends on a patched version. -->
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 </Project>
