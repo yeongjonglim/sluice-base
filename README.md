@@ -95,7 +95,8 @@ Users reaching SluiceBase at more than one hostname (for example an internal and
 | `ConnectionStrings__Metadata` | ✓ | — | PostgreSQL connection string for the SluiceBase metadata database |
 | `Oidc__Authority` | ✓ | — | OIDC authority URL (e.g. `https://keycloak/realms/myrealm`) |
 | `Oidc__ClientId` | ✓ | — | OIDC client ID |
-| `Oidc__ClientSecret` | ✓ | — | OIDC client secret |
+| `Oidc__ClientSecret` | ✓ unless `Oidc__ClientAssertionFile` is set | — | OIDC client secret |
+| `Oidc__ClientAssertionFile` | | — | Path to a token file used instead of a client secret. See [Signing in without a client secret](#signing-in-without-a-client-secret) |
 | `ASPNETCORE_FORWARDEDHEADERS_ENABLED` | ✓ behind a proxy | `false` | Trust `X-Forwarded-Proto`/`X-Forwarded-For` from the TLS-terminating proxy — see [Behind a reverse proxy](#behind-a-reverse-proxy) |
 | `Migrations__AutoApply` | | `true` | Apply pending DB migrations on startup |
 | `Permissions__Bootstrap__Admins__0` | | — | Email of the first admin (granted full permissions on first login). Matched only against the IdP's `email` claim when `email_verified` is `true` |
@@ -163,6 +164,49 @@ Register a **confidential** OIDC client with these settings:
 The ID token must include the `sub`, `email`, and `name` claims.
 
 **Keycloak:** create a realm, add a client with the settings above, and point `Oidc__Authority` to `https://your-keycloak/realms/your-realm`.
+
+### Signing in without a client secret
+
+On Kubernetes, SluiceBase can authenticate to the OIDC provider with the pod's own service account token, so there is no client secret to store or rotate. Set `Oidc__ClientAssertionFile` to the token's path and leave `Oidc__ClientSecret` unset; SluiceBase won't start with both. It sends the token as a standard `client_assertion` ([RFC 7523](https://www.rfc-editor.org/rfc/rfc7523)) and re-reads the file each time, so rotated tokens are picked up.
+
+The provider must be able to map an external token to your client. Entra ID and Keycloak 26.6+ can. Signing with your own key (`private_key_jwt`) isn't supported, nor are managed identities on hosts that provide no token file, such as Azure App Service.
+
+Mount a token with the audience your provider expects:
+
+```yaml
+spec:
+  serviceAccountName: sluicebase
+  containers:
+    - name: sluicebase
+      image: ghcr.io/yeongjonglim/sluice-base:latest
+      env:
+        - name: Oidc__ClientAssertionFile
+          value: /var/run/secrets/oidc/token
+      volumeMounts:
+        - name: oidc-token
+          mountPath: /var/run/secrets/oidc
+          readOnly: true
+  volumes:
+    - name: oidc-token
+      projected:
+        sources:
+          - serviceAccountToken:
+              path: token
+              audience: api://AzureADTokenExchange # Entra ID; for Keycloak, the realm issuer URL
+              expirationSeconds: 3600
+```
+
+**Entra ID (workload identity):** on the app registration used for sign-in, open **Certificates & secrets → Federated credentials** and add a credential with:
+
+| Field | Value |
+|---|---|
+| Issuer | The cluster's OIDC issuer URL, which Entra must be able to reach |
+| Subject | `system:serviceaccount:<namespace>:sluicebase` |
+| Audience | `api://AzureADTokenExchange` (US Government: `api://AzureADTokenExchangeUSGov`, China: `api://AzureADTokenExchangeChina`) |
+
+The AKS workload identity webhook isn't needed, because the pod mounts the token itself.
+
+**Keycloak 26.6+:** add a **Kubernetes** identity provider to the realm. On the client's **Credentials** tab, set the client authenticator to **Signed JWT - Federated**, and enter that provider's alias and the federated subject `system:serviceaccount:<namespace>:sluicebase`. The token's audience must be the realm issuer URL (`https://your-keycloak/realms/your-realm`), and its lifetime at most 3600 seconds. In a realm created before the upgrade, also add **Signed JWT - Federated** to the client authentication flow. See the [Keycloak guide](https://www.keycloak.org/docs/latest/server_admin/) for details.
 
 ## Connecting AI tools (MCP)
 
