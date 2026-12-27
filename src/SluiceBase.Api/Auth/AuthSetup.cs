@@ -30,6 +30,7 @@ internal static class AuthSetup
     {
         var services = builder.Services;
         var config = builder.Configuration;
+        var clientAssertion = ClientAssertionFile.FromConfiguration(config);
 
         services
             .AddAuthentication(options =>
@@ -120,6 +121,20 @@ internal static class AuthSetup
 
                     return Task.CompletedTask;
                 };
+
+                if (clientAssertion is not null)
+                {
+                    options.Events.OnAuthorizationCodeReceived = ctx =>
+                        clientAssertion.ApplyAsync(ctx.TokenEndpointRequest!, ctx.HttpContext.RequestAborted);
+
+                    // The handler also authenticates here whenever the provider advertises pushed authorization
+                    // requests, which Keycloak does and Entra doesn't.
+                    options.Events.OnPushAuthorization = async ctx =>
+                    {
+                        await clientAssertion.ApplyAsync(ctx.ProtocolMessage, ctx.HttpContext.RequestAborted);
+                        ctx.HandleClientAuthentication();
+                    };
+                }
 
                 options.Events.OnTokenValidated = async ctx =>
                 {
