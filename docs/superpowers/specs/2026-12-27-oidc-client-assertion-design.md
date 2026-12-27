@@ -1,7 +1,7 @@
 # OIDC client authentication with a token file (workload identity)
 
 Date: 2026-12-27
-Status: Awaiting approval
+Status: Approved
 Branch: `feat/oidc-client-assertion`
 
 ## Why
