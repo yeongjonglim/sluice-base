@@ -150,7 +150,7 @@ git commit -m "Support OIDC client authentication with a token file"
 - [ ] **Step 2: Add `### Signing in without a client secret`** at the end of `## OIDC setup`, covering:
 
 - What it does: sends the file's token as an RFC 7523 `client_assertion`, re-reading it each time so rotated tokens are picked up. Setting both this and the secret stops startup.
-- The provider must be able to map an external token to the client. Entra ID and Keycloak 26.6+ can. `private_key_jwt` with your own key isn't supported, nor are managed identities on hosts without a token file.
+- The provider must be able to map an external token to the client. Entra ID and Keycloak 26.7+ can. `private_key_jwt` with your own key isn't supported, nor are managed identities on hosts without a token file.
 - This pod spec, with a note that each provider below gives its audience:
 
 ```yaml
@@ -177,7 +177,7 @@ spec:
 ```
 
 - **Entra ID:** on the app registration used for sign-in, add a federated credential under **Certificates & secrets → Federated credentials** with the cluster's OIDC issuer URL, subject `system:serviceaccount:<namespace>:sluicebase` and audience `api://AzureADTokenExchange` (`api://AzureADTokenExchangeUSGov` for US Government, `api://AzureADTokenExchangeChina` for China). Entra must be able to reach the issuer URL. The AKS workload identity webhook isn't needed.
-- **Keycloak 26.6+:** add a **Kubernetes** identity provider. On the client's **Credentials** tab, set the authenticator to **Signed JWT - Federated**, with that provider's alias and the federated subject `system:serviceaccount:<namespace>:sluicebase`. The audience is the realm issuer URL, and `expirationSeconds` can be at most 3600. Realms created before the upgrade also need that step added to their client authentication flow. Link the [Keycloak guide](https://www.keycloak.org/docs/latest/server_admin/).
+- **Keycloak 26.7+:** add a **Kubernetes** identity provider. On the client's **Credentials** tab, set the authenticator to **Signed JWT - Federated**, with that provider's alias and the federated subject `system:serviceaccount:<namespace>:sluicebase`. The audience is the realm issuer URL, and `expirationSeconds` can be at most 3600. Realms created before the upgrade also need that step added to their client authentication flow. Link the [Keycloak guide](https://www.keycloak.org/docs/latest/server_admin/).
 
 - [ ] **Step 3: Check the anchor** `#signing-in-without-a-client-secret` matches the heading, and the names match Task 1.
 
@@ -191,6 +191,6 @@ git commit -m "Document signing in without an OIDC client secret"
 ## Before release (needs real providers)
 
 - One sign-in against a real Entra tenant.
-- One sign-in against Keycloak 26.6+, which exercises PAR and confirms Keycloak accepts the `client_id` that .NET sends beside the assertion.
+- One sign-in against Keycloak 26.7+, which exercises PAR and confirms Keycloak accepts the `client_id` that .NET sends beside the assertion.
 
 Record both as outstanding in the PR summary until someone has done them.

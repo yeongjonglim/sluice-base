@@ -169,7 +169,7 @@ The ID token must include the `sub`, `email`, and `name` claims.
 
 On Kubernetes, SluiceBase can authenticate to the OIDC provider with the pod's own service account token, so there is no client secret to store or rotate. Set `Oidc__ClientAssertionFile` to the token's path and leave `Oidc__ClientSecret` unset; SluiceBase won't start with both. It sends the token as a standard `client_assertion` ([RFC 7523](https://www.rfc-editor.org/rfc/rfc7523)) and re-reads the file each time, so rotated tokens are picked up.
 
-The provider must be able to map an external token to your client. Entra ID and Keycloak 26.6+ can. Signing with your own key (`private_key_jwt`) isn't supported, nor are managed identities on hosts that provide no token file, such as Azure App Service.
+The provider must be able to map an external token to your client. Entra ID and Keycloak 26.7+ can. Signing with your own key (`private_key_jwt`) isn't supported, nor are managed identities on hosts that provide no token file, such as Azure App Service.
 
 Mount a token with the audience your provider expects:
 
@@ -206,7 +206,14 @@ spec:
 
 The AKS workload identity webhook isn't needed, because the pod mounts the token itself.
 
-**Keycloak 26.6+:** add a **Kubernetes** identity provider to the realm. On the client's **Credentials** tab, set the client authenticator to **Signed JWT - Federated**, and enter that provider's alias and the federated subject `system:serviceaccount:<namespace>:sluicebase`. The token's audience must be the realm issuer URL (`https://your-keycloak/realms/your-realm`), and its lifetime at most 3600 seconds. In a realm created before the upgrade, also add **Signed JWT - Federated** to the client authentication flow. See the [Keycloak guide](https://www.keycloak.org/docs/latest/server_admin/) for details.
+**Keycloak 26.7+** (26.6 rejects the `client_id` SluiceBase sends alongside the token):
+
+1. Add a **Kubernetes** identity provider to the realm. On a managed cluster with its own issuer (AKS, EKS, GKE), set the issuer discovery URL; the default only matches the in-cluster issuer `https://kubernetes.default.svc.cluster.local`. Keycloak must be able to reach the issuer's discovery and key endpoints.
+2. On the client's **Credentials** tab, set the client authenticator to **Signed JWT - Federated**, and enter that provider's alias and the federated subject `system:serviceaccount:<namespace>:sluicebase`.
+3. In the pod spec, set the token's audience to the realm issuer URL (`https://your-keycloak/realms/your-realm`) and keep its lifetime at 3600 seconds or less.
+4. In a realm created before the upgrade, duplicate the built-in client authentication flow, add **Signed JWT - Federated** to the copy as an alternative step, and bind the copy as the realm's client authentication flow.
+
+See the [Keycloak guide](https://www.keycloak.org/docs/latest/server_admin/#_identity_broker_kubernetes) for details.
 
 ## Connecting AI tools (MCP)
 

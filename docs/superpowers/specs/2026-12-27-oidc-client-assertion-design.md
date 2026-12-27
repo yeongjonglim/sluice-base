@@ -14,7 +14,7 @@ sign-in, and built on a standard so it isn't tied to Entra.
 
 - SluiceBase can authenticate to the OIDC provider with a token read from a file instead of a client secret.
 - It works with any provider that accepts a federated token as an RFC 7523 `client_assertion`, including Entra ID and
-  Keycloak 26.6+.
+  Keycloak 26.7+. (Keycloak 26.6 requires `client_id` to equal the token's subject, and .NET always sends `client_id`.)
 - Deployments that use a client secret behave exactly as before.
 
 ## Non-goals
@@ -72,7 +72,7 @@ The README gets the new variable, `Oidc__ClientSecret` marked as required unless
 - A pod spec with a projected `serviceAccountToken` volume that sets its own audience.
 - **Entra ID:** a federated credential on the app registration used for sign-in, audience `api://AzureADTokenExchange`
   (US Government and China clouds differ), and a cluster OIDC issuer that Entra can reach.
-- **Keycloak 26.6+:** a Kubernetes identity provider, the client set to federated JWT authentication, and the realm
+- **Keycloak 26.7+:** a Kubernetes identity provider, the client set to federated JWT authentication, and the realm
   issuer URL as the token's only audience.
 
 ## Testing
@@ -85,8 +85,7 @@ Unit tests in `tests/SluiceBase.Api.Tests` build the real auth registration and 
 - Both settings together, and a missing file, fail at startup; an empty file fails the sign-in.
 
 Unit tests can't show that a provider accepts the token. Before release, the full flow needs one sign-in against a real
-Entra tenant and one against Keycloak. The Keycloak run also confirms it accepts the `client_id` parameter that .NET
-always sends alongside the assertion.
+Entra tenant and one against Keycloak 26.7+, which also exercises PAR.
 
 ## Calls made while writing this up
 
